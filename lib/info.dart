@@ -239,3 +239,132 @@ UDP: أسرع وبدون تأكيد. للمكالمات والفيديو وال�
 الحل دايماً: وعي + تحديثات + Backup.'''),
   ]),
 ];
+
+const certs = <Section>[
+  Section('الخريطة', [
+    Topic('', 'خريطة الشهادات (من الصفر للاحتراف)', '''🟢 مبتدئ (Help Desk):
+• CompTIA A+ : هاردوير وويندوز وحل المشاكل
+• Google IT Support / Microsoft Fundamentals (مثل MS-900)
+
+🟡 شبكات:
+• CompTIA Network+
+• Cisco CCNA ← الأهم للشبكات
+
+🟠 سيرفرات:
+• Microsoft Windows Server Administrator Associate
+• Azure AZ-900 ثم AZ-104
+
+🔴 أمن:
+• CompTIA Security+ ← البداية
+• eJPT / PNPT / CEH ← اختبار اختراق للمبتدئين
+• OSCP ← متقدم وعملي
+• CISSP ← للإدارة بعد خبرة
+
+الترتيب المقترح: A+ ← Network+ ← CCNA ← Security+ ← تخصص (سيرفرات أو أمن).
+
+⚠️ الأكواد والأسعار والمواعيد بتتغير. اتأكد دايماً من موقع الجهة المانحة قبل الحجز.'''),
+  ]),
+  Section('Cisco', [
+    Topic('', 'CCNA 200-301', '''حسب موقع Cisco وقت كتابة التطبيق:
+• امتحان واحد: 200-301
+• المدة: 120 دقيقة
+• التكلفة: حوالي 300 دولار (اتأكد من الموقع)
+• مفيش شروط مسبقة
+• الصلاحية: 3 سنين
+
+📅 تحديث مهم:
+• النسخة v1.1: آخر يوم امتحان 2 فبراير 2027
+• النسخة v2.0: بتبدأ 3 فبراير 2027 (نفس الكود 200-301)
+
+📚 مجالات v1.1 الست:
+1. Network Fundamentals
+2. Network Access (VLAN, STP, Wi-Fi)
+3. IP Connectivity (Routing, OSPF) ← أكبر وزن 25%
+4. IP Services (NAT, DHCP, NTP...)
+5. Security Fundamentals
+6. Automation and Programmability
+
+🧪 المذاكرة: ذاكر بالعملي على Cisco Packet Tracer. خطة 8-12 أسبوع مناسبة.
+💡 المهارات اللي بتتعلمها بتنفع في النسخة الجديدة كمان.'''),
+    Topic('', 'خطة مذاكرة CCNA في 12 أسبوع', '''الأسابيع 1-2: OSI و IP و Subnetting (اتمرن يومياً)
+الأسبوع 3: Switching و VLAN و Trunk
+الأسبوع 4: STP و EtherChannel
+الأسبوع 5: Routing Static
+الأسابيع 6-7: OSPF
+الأسبوع 8: NAT و ACL
+الأسبوع 9: IP Services و IPv6
+الأسبوع 10: الأمان والـ Wi-Fi
+الأسبوع 11: الأتمتة و APIs
+الأسبوع 12: امتحانات تجريبية بالوقت ومراجعة الأخطاء
+
+✅ احجز الامتحان لما تنجح في التجريبي باستمرار.'''),
+  ]),
+  Section('Microsoft', [
+    Topic('', 'MCSA راح فين؟', '''MCSA (Microsoft Certified Solutions Associate) كانت أشهر شهادة سيرفرات (2008/2012/2016).
+
+📌 Microsoft اتخلت عنها في 2021 وبدلتها بشهادات تعتمد على الوظيفة (Role-Based).
+
+البدائل الحالية:
+• Microsoft 365 Fundamentals (MS-900)
+• Azure Fundamentals (AZ-900)
+• Security Fundamentals (SC-900)
+• Azure Administrator (AZ-104)
+• Endpoint Administrator (MD-102)
+• Identity and Access Administrator (SC-300)
+• Windows Server Administrator Associate للسيرفرات
+
+لو لقيت كورسات بتقول MCSA، دي معلومات قديمة، بس المحتوى مفيد جداً للفهم.'''),
+    Topic('', 'Windows Server Administrator Associate', '''حسب معلومات Microsoft وقت الكتابة:
+• الشهادة كانت اسمها Windows Server Hybrid Administrator Associate وبتتطلب امتحانين: AZ-800 و AZ-801
+• Microsoft بتحدث الشهادة وبتغير اسمها لـ Windows Server Administrator Associate
+• امتحان واحد جديد (AZ-802) بيحل محل AZ-800 و AZ-801
+• الامتحانين القدام اتوقفوا في 30 سبتمبر 2026
+
+يقيس مهارات: AD DS, DNS, DHCP, التخزين، الأمان، التوافر العالي، التعافي من الكوارث، الترحيل، والمراقبة في بيئات On-Prem وHybrid.
+
+⚠️ اتأكد من تفاصيل الامتحان الجديد وموعد توفره بلغتك من learn.microsoft.com.'''),
+  ]),
+  Section('CompTIA', [
+    Topic('', 'A+ و Network+ و Security+', '''CompTIA شهادات محايدة (مش مرتبطة بشركة):
+
+• A+ : امتحانين (Core 1 و Core 2). الأكواد الحالية 220-1201 و 220-1202 (النسخة V15) حسب CompTIA
+• Network+ : N10-009. امتحان واحد، شبكات بشكل عام
+• Security+ : SY0-701 (ممكن تظهر نسخة أحدث، اتأكد)
+
+أنسب لـ: بداية الشغل في الدعم الفني والأمن، وبتتطلب غالباً في الوظايف الحكومية والكبيرة.
+صلاحية الشهادة: 3 سنين وبتتجدد بتعليم مستمر.
+مدة الامتحان: حوالي 90 دقيقة وحتى 90 سؤال (أسئلة اختيار وأسئلة عملية).
+
+⚠️ الأسعار بتختلف حسب الدولة، اتأكد من موقع CompTIA.'''),
+  ]),
+  Section('الأمن و Red Team', [
+    Topic('', 'شهادات اختبار الاختراق', '''مرتبة من الأسهل:
+• eJPT (INE): عملية للمبتدئين
+• PNPT (TCM Security): عملية وفيها تقرير
+• CompTIA PenTest+ : مختلطة
+• CEH (EC-Council): معروفة في الوظايف، نظرية أكتر
+• OSCP (OffSec): عملية وصعبة ومحترمة جداً
+• CRTO و OSEP: متقدمة للـ Red Team والـ Active Directory
+
+ملحوظة: الشهادة مش بديل للمهارة. ابني معمل منزلي و Portfolio.'''),
+    Topic('', 'شهادات الدفاع و SOC', '''• Security+ : الأساس
+• CompTIA CySA+ : تحليل أمني
+• BTL1 : عملية للـ Blue Team
+• Microsoft SC-200 : Security Operations Analyst
+• Splunk Core Certified User/Power User
+• GIAC (GSEC, GCIH) : غالية لكن قوية
+• CISSP : إدارة الأمن بعد 5 سنين خبرة تقريباً'''),
+  ]),
+  Section('نصائح', [
+    Topic('', 'إزاي تذاكر وتنجح من أول مرة؟', '''1. حمّل Exam Objectives من الموقع الرسمي، هي خريطتك
+2. ذاكر بنظام: فيديو ← قراءة ← تطبيق عملي ← أسئلة
+3. الـ Lab أهم من الحفظ (Packet Tracer, Hyper-V, VirtualBox)
+4. حل امتحانات تجريبية بالوقت
+5. راجع أخطاءك واكتبها في ملف
+6. نم كويس قبل الامتحان
+7. اقرأ السؤال كامل، واستبعد الإجابات الغلط
+8. ما تعتمدش على Braindumps (بتضرك وبتخالف شروط الامتحان)
+
+💡 كل درس في MrRoboot ليه أسئلة. استخدم "تدريب عشوائي" كل يوم.'''),
+  ]),
+];
