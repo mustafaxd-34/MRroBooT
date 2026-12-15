@@ -1,0 +1,204 @@
+@LEVEL 🌐 | المستوى 1: أساسيات الشبكات (Network+) | تقدر تشتغل Network Support
+@LESSON نموذج OSI و TCP/IP
+OSI زي رحلة جواب: كتابة، تغليف، شحن، توصيل. بيقسم الشبكة لـ 7 طبقات:
+7 Application (HTTP, DNS)
+6 Presentation (تشفير وتنسيق)
+5 Session (الجلسات)
+4 Transport (TCP/UDP): الوحدة Segment
+3 Network (IP): الوحدة Packet
+2 Data Link (MAC): الوحدة Frame
+1 Physical (الكابلات): Bits
+
+🧠 جملة للحفظ من 7 لـ 1: All People Seem To Need Data Processing.
+🔄 Encapsulation: كل طبقة بتضيف Header على البيانات وهي نازلة، والمستقبل بيشيلها وهي طالعة.
+📦 TCP/IP نموذج أبسط من 4 طبقات: Application, Transport, Internet, Network Access.
+🛠️ في التشخيص ابدأ من الطبقة 1 (الكابل) ولفوق.
+@Q IP بيشتغل في؟ | Layer 3 | Layer 2 | Layer 7 | 1
+@Q وحدة البيانات في Layer 2؟ | Frame | Packet | Segment | 1
+@Q TCP وUDP في طبقة؟ | Transport | Network | Physical | 1
+@Q السويتش التقليدي بيشتغل في؟ | Layer 2 | Layer 3 | Layer 7 | 1
+@LESSON عناوين IP و Subnetting خطوة بخطوة
+IPv4 = 32 بت مقسمة 4 أجزاء (Octets) مثل 192.168.1.10. جزء منها للشبكة والباقي للأجهزة (Hosts) حسب الـ Mask.
+
+🧮 مثال: 192.168.1.0/26
+• /26 = 26 بت للشبكة و 6 بت للهوست
+• عدد العناوين = 2 أس 6 = 64
+• الأجهزة الصالحة = 64 ناقص 2 = 62 (الأول Network والأخير Broadcast)
+• حجم الخطوة (Block) = 64
+• الشبكات: .0 ، .64 ، .128 ، .192
+• الشبكة الأولى: Network = .0، أول Host = .1، آخر Host = .62، Broadcast = .63
+
+📌 جدول سريع: /24=256، /25=128، /26=64، /27=32، /28=16، /29=8، /30=4 عنوان.
+🔒 عناوين خاصة (Private): 10.0.0.0/8 و 172.16.0.0/12 و 192.168.0.0/16.
+💡 /30 بتستخدم في الروابط بين راوترين (جهازين بس).
+@Q /26 تدي كام جهاز صالح؟ | 62 | 64 | 30 | 1
+@Q حجم الـ Block في /27؟ | 32 | 16 | 64 | 1
+@Q العنوان 192.168.1.64/26 هو؟ | Network address | Broadcast | Gateway | 1
+@Q أنسب Mask لرابط بين راوترين فقط؟ | /30 | /24 | /8 | 1
+@LESSON السويتش و MAC و ARP
+السويتش (Layer 2) أذكى من الهاب: بيتعلم أي جهاز على أي بورت.
+
+📚 جدول MAC Address Table: بيسجل MAC المصدر مع البورت. لو الوجهة مجهولة بيعمل Flooding.
+🔑 MAC Address: 48 بت، مثل AA:BB:CC:11:22:33 (أول 24 بت = الشركة المصنعة OUI).
+🔎 ARP: بيربط IP بـ MAC. "مين صاحب 192.168.1.1؟" (Broadcast) والرد بالـ MAC. أمر: arp -a.
+📡 أنواع الإرسال: Unicast (واحد لواحد)، Multicast (لمجموعة)، Broadcast (للكل).
+🧱 كل بورت في السويتش Collision Domain منفصل، والراوتر هو اللي بيفصل Broadcast Domains.
+🔧 الكابلات: Straight-through (جهاز لسويتش) و Crossover (نفس النوع)، وأغلب الأجهزة الحديثة بتعمل Auto-MDIX.
+@Q بروتوكول ربط IP بـ MAC؟ | ARP | DNS | DHCP | 1
+@Q جدول بيسجل MAC مع البورت؟ | MAC Address Table | Routing Table | VLAN | 1
+@Q الراوتر بيفصل؟ | Broadcast Domains | الكهربا | الألوان | 1
+@Q طول MAC؟ | 48 بت | 32 بت | 128 بت | 1
+@LESSON Wi-Fi والأمان
+Wi-Fi = شبكة لاسلكية عن طريق Access Point.
+
+📻 الترددات: 2.4GHz (مدى أبعد، سرعة أقل، زحمة)، 5GHz (أسرع ومدى أقل)، 6GHz (Wi-Fi 6E و 7).
+🔤 المصطلحات: SSID اسم الشبكة، BSSID هو MAC الراديو، Channel القناة (في 2.4GHz القنوات غير المتداخلة 1 و 6 و 11).
+
+🔐 الأمان: WEP (قديم وممنوع)، WPA2 بتشفير AES، و WPA3 الأحدث. الوضع Personal بباسورد، و Enterprise بـ 802.1X وسيرفر RADIUS لكل مستخدم.
+🛑 غير الباسورد الافتراضي للراوتر وعطل WPS لو أمكن.
+📶 المشاكل: تداخل القنوات، بعد المسافة، الحوائط.
+💡 إخفاء SSID مش حماية حقيقية.
+@Q أحدث وأأمن بروتوكول للواي فاي؟ | WPA3 | WEP | بدون | 1
+@Q قنوات 2.4GHz غير المتداخلة؟ | 1 و6 و11 | 2 و4 و8 | 3 و5 و7 | 1
+@Q أبعد مدى؟ | 2.4GHz | 5GHz | 6GHz | 1
+@Q وضع Enterprise بيستخدم؟ | 802.1X و RADIUS | WEP | MAC بس | 1
+@LEVEL 🔀 | المستوى 2: CCNA - Switching | تقدر تشتغل Junior Network Admin
+@LESSON VLAN و Trunk
+VLAN = تقسيم السويتش الواحد لعدة شبكات منطقية، زي ما تقسم مبنى لأدوار مستقلة. بتقلل الـ Broadcast وتزود الأمان.
+
+🏷️ Access Port: بورت لـ VLAN واحدة (للمستخدمين).
+🏷️ Trunk Port: بيحمل أكتر من VLAN بين سويتشات باستخدام 802.1Q Tag.
+Native VLAN: الـ VLAN اللي بتعدي من غير Tag.
+
+⌨️ أوامر Cisco:
+Switch(config)# vlan 10
+Switch(config-vlan)# name SALES
+Switch(config)# interface fa0/1
+Switch(config-if)# switchport mode access
+Switch(config-if)# switchport access vlan 10
+Switch(config)# interface gi0/1
+Switch(config-if)# switchport mode trunk
+
+✅ تحقق: show vlan brief و show interfaces trunk.
+🔀 للتواصل بين VLANs لازم Layer 3: Router-on-a-Stick أو Layer 3 Switch (SVI).
+@Q VLAN بتعمل؟ | تقسيم الشبكة منطقياً | زيادة الرام | تبريد | 1
+@Q بروتوكول تعليم VLAN على Trunk؟ | 802.1Q | 802.11 | 802.3 | 1
+@Q أمر عرض الـ VLANs؟ | show vlan brief | show ip route | ping | 1
+@Q التواصل بين VLANs يحتاج؟ | جهاز Layer 3 | كابل أحمر | سويتش عادي بدون إعداد | 1
+@LESSON STP و EtherChannel
+الحلقات (Loops) في الشبكة بتعمل Broadcast Storm وتوقع الشبكة. الـ STP (802.1D) بيمنع الحلقات بقفل بعض البورتات.
+
+👑 Root Bridge: السويتش الأهم، بيتحدد بأقل Bridge ID (Priority + MAC). كل سويتش بيحدد Root Port (أقرب طريق للـ Root).
+🚦 حالات البورت: Blocking, Listening, Learning, Forwarding.
+⚡ RSTP (802.1w): أسرع بكتير. في Cisco بيتسمى PVST+ و Rapid-PVST+.
+🛡️ حماية: PortFast (لبورتات المستخدمين بس) مع BPDU Guard.
+🔗 EtherChannel (LACP 802.3ad): تجميع كذا لينك في لينك منطقي واحد بسرعة أكبر وتحمل أعطال.
+⌨️ تحقق: show spanning-tree
+@Q STP بيمنع؟ | الحلقات Loops | الفيروسات | الكهربا | 1
+@Q الـ Root Bridge بيتحدد بـ؟ | أقل Bridge ID | أعلى IP | أكبر رام | 1
+@Q تجميع لينكات في لينك واحد؟ | EtherChannel | VLAN | NAT | 1
+@Q أسرع نسخة؟ | RSTP | STP القديم | Hub | 1
+@LEVEL 🧭 | المستوى 3: CCNA - Routing و NAT | تقدر تشتغل Network Engineer مبتدئ
+@LESSON الـ Routing الأساسي
+الراوتر زي ضابط المرور: بيشوف العنوان وبيختار الطريق من الـ Routing Table.
+
+📊 أنواع المسارات: Connected (C)، Local (L)، Static (S)، و Dynamic زي OSPF (O).
+🔢 Administrative Distance (AD): درجة الثقة في المصدر. الأقل أفضل: Connected 0، Static 1، EIGRP 90، OSPF 110، RIP 120.
+📏 Longest Prefix Match: لو في أكتر من مسار، بيختار الأكثر تحديداً (أطول /).
+
+⌨️ Static route:
+ip route 10.1.1.0 255.255.255.0 192.168.1.2
+Default route:
+ip route 0.0.0.0 0.0.0.0 192.168.1.1
+✅ تحقق: show ip route و show ip interface brief.
+@Q AD للـ OSPF؟ | 110 | 1 | 120 | 1
+@Q الأفضل في AD؟ | الأقل | الأعلى | العشوائي | 1
+@Q الـ Default Route؟ | 0.0.0.0/0 | 1.1.1.1 | 255.255.255.255 | 1
+@Q لو في مساران، الراوتر يختار؟ | الأطول Prefix (الأكثر تحديداً) | الأقصر | العشوائي | 1
+@LESSON OSPF
+OSPF بروتوكول Dynamic Routing من نوع Link-State: كل راوتر بيعرف خريطة الشبكة كاملة.
+
+🧠 مفاهيم: Area (و Area 0 هي الـ Backbone)، Router ID، Neighbors, LSA, Cost (حسب عرض النطاق)، DR/BDR.
+🤝 حالات الجيران: Down, Init, 2-Way, ExStart, Exchange, Loading, Full.
+📍 الجيران لازم يتفقوا في: Area, Hello/Dead timers, Subnet, Authentication.
+
+⌨️ إعداد بسيط:
+Router(config)# router ospf 1
+Router(config-router)# router-id 1.1.1.1
+Router(config-router)# network 192.168.1.0 0.0.0.255 area 0
+
+✅ تحقق: show ip ospf neighbor و show ip route ospf.
+@Q الـ Area الأساسية؟ | Area 0 | Area 100 | Area 255 | 1
+@Q OSPF من نوع؟ | Link-State | Distance-Vector | Static | 1
+@Q أمر عرض الجيران؟ | show ip ospf neighbor | show vlan | ping | 1
+@Q الجيران لازم يتفقوا في؟ | Area والـ Timers | اللون | اسم الراوتر | 1
+@LESSON NAT و ACL
+🔄 NAT: بيترجم الـ Private IP لـ Public، لأن عناوين IPv4 قاربت تخلص.
+الأنواع: Static NAT (واحد لواحد)، Dynamic NAT (مجموعة عناوين)، و PAT أو NAT Overload (أغلب البيوت: كذا جهاز بعنوان عام واحد بالتفرقة بالـ Ports).
+مصطلحات: Inside Local و Inside Global.
+⌨️ ip nat inside source list 1 interface gi0/0 overload
+
+🛡️ ACL: قائمة قواعد بتسمح أو تمنع حركة.
+• Standard (1-99): على المصدر فقط
+• Extended (100-199): مصدر ووجهة وبورت
+• بتتقرأ من فوق لتحت وبتقف عند أول تطابق
+• في الآخر Implicit Deny any
+• ضع Standard قرب الوجهة، و Extended قرب المصدر
+⌨️ access-list 100 permit tcp any any eq 80
+@Q الـ NAT Overload اسمه كمان؟ | PAT | VLAN | STP | 1
+@Q الـ ACL بتتقرأ؟ | من فوق لتحت | من تحت لفوق | عشوائي | 1
+@Q آخر قاعدة ضمنية في ACL؟ | Deny any | Permit any | مفيش | 1
+@Q الـ Extended ACL بتفلتر على؟ | مصدر ووجهة وبورت | مصدر بس | اسم الجهاز | 1
+@LEVEL 🛰️ | المستوى 4: الخدمات والأمان والأتمتة | تقدر تشتغل Network Engineer
+@LESSON خدمات IP المهمة
+خدمات صغيرة مهمة جداً في CCNA:
+• NTP: توحيد الوقت (مهم للـ Logs)
+• DNS و DHCP (+ Relay)
+• SNMP: مراقبة الأجهزة (النسخة v3 الأأمن)
+• Syslog: تجميع رسائل الأجهزة (مستويات 0-7)
+• QoS: أولوية الحركة (الصوت قبل التصفح)
+• FHRP / HSRP: Gateway احتياطي لو الأساسي وقع
+• SSH بدل Telnet للإدارة (Telnet مش مشفر)
+• CDP و LLDP: اكتشاف الجيران
+
+⌨️ إعداد SSH:
+ip domain-name lab.local
+crypto key generate rsa
+line vty 0 4
+transport input ssh
+@Q بروتوكول مراقبة الأجهزة؟ | SNMP | NTP | SSH | 1
+@Q الإدارة الآمنة بدل Telnet؟ | SSH | HTTP | FTP | 1
+@Q NTP لـ؟ | ضبط الوقت | التشفير | الطباعة | 1
+@Q HSRP لـ؟ | Gateway احتياطي | الفلترة | الواي فاي | 1
+@LESSON IPv6
+IPv6 = 128 بت مكتوبة Hex: 2001:0db8:0000:0000:0000:0000:0000:0001
+
+✂️ التبسيط: امسح الأصفار البادئة، واستبدل أطول تتابع أصفار بـ :: (مرة واحدة فقط). النتيجة: 2001:db8::1
+
+🧩 الأنواع: Global Unicast (2000::/3)، Link-Local (FE80::/10)، Unique Local (FC00::/7)، Multicast (FF00::/8). مفيش Broadcast في IPv6.
+🧠 الـ Prefix عادةً /64 للشبكات.
+🤖 SLAAC: الجهاز يولد عنوانه تلقائياً. و NDP بدل ARP.
+⌨️ ipv6 unicast-routing
+ipv6 address 2001:db8:1::1/64
+@Q طول IPv6؟ | 128 بت | 32 بت | 64 بت | 1
+@Q Link-Local بيبدأ بـ؟ | FE80 | 2001 | FF00 | 1
+@Q هل IPv6 فيه Broadcast؟ | لا | أيوه | أحياناً | 1
+@Q الـ :: بتتكتب كام مرة؟ | مرة واحدة | أي عدد | ما تتكتبش | 1
+@LESSON الأمان والأتمتة
+🔐 Port Security: تحديد الـ MACs المسموحة على البورت. المخالفة: Protect / Restrict / Shutdown.
+🛡️ DHCP Snooping و Dynamic ARP Inspection و 802.1X.
+🔑 AAA: Authentication, Authorization, Accounting (بـ RADIUS أو TACACS+).
+📡 الشبكات اللاسلكية: WLC و AP.
+
+🤖 الأتمتة (جزء متزايد في CCNA):
+• Controller-based و SDN: فصل Control Plane عن Data Plane
+• Cisco Catalyst Center (اسمه القديم DNA Center)
+• REST APIs وصيغة JSON
+• Ansible و Terraform: إعداد الأجهزة بالكود
+مثال JSON: {"name":"R1","ip":"10.0.0.1"}
+
+🗓️ ملحوظة: Cisco أعلنت إن CCNA v2.0 هتبدأ 3 فبراير 2027 وهتدي اهتمام أكبر للأتمتة، واتأكد من موقع Cisco.
+@Q AAA معناها؟ | Authentication Authorization Accounting | Access All Areas | مفيش | 1
+@Q صيغة بيانات شهيرة في الـ APIs؟ | JSON | PDF | MP3 | 1
+@Q أداة أتمتة؟ | Ansible | Photoshop | Excel | 1
+@Q الـ Port Security بتقيد؟ | MAC Addresses على البورت | الإضاءة | الكهربا | 1
